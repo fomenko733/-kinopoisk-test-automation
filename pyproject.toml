@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kinopoisk-test-automation"
+version = "0.1.0"
+description = "Automated tests for Kinopoisk"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+markers = [
+    "ui: UI tests (Selenium)",
+    "api: API tests (Requests)",
+    "smoke: Smoke tests",
+    "regression: Regression tests",
+    "critical: Critical tests"
+]
+addopts = [
+    "-v",
+    "--alluredir=allure-results"
+]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.flake8]
+exclude = [
+    ".venv",
+    "__pycache__",
+    ".git",
+    ".pytest_cache",
+    "allure-results",
+    "reports",
+    "*.egg-info"
+]
+max-line-length = 120

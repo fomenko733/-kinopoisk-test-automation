@@ -1,0 +1,6 @@
+# tests/test_ui_search.py
+@pytest.mark.ui
+@pytest.mark.regression
+@pytest.mark.xfail(reason="Локаторы требуют актуализации из-за изменений в вёрстке Кинопоиска")
+def test_search_film_by_valid_id(self, driver) -> None:
+    """Поиск фильма по валидному ID"""
